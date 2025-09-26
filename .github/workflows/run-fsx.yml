@@ -1,0 +1,27 @@
+name: Run F# FSX
+
+on:
+  push:
+    branches: [ "main", "solutions" ]
+  pull_request:
+    branches: [ "main", "solutions" ]
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+    - name: Try Running numbers.fsx
+      run: dotnet fsi numbers.fsx
+    - name: Try Running feelsLike.fsx
+      run: dotnet fsi feelsLike.fsx
+    - name: Try Running numTotal.fsx
+      run: dotnet fsi numTotal.fsx
+    - name: Try Running pokemon.fsx
+      run: dotnet fsi pokemon.fsx
+    - name: Try Running gamesBehind.fsx
+      run: dotnet fsi gamesBehind.fsx
